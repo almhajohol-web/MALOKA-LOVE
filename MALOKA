@@ -1,0 +1,254 @@
+# MALOKA-LOVE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Maloka ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Lateef&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;
+font-family:'Amiri',serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden;
+position:relative;
+}
+#login{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+input,button{
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:12px;
+}
+button{
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+#site{
+display:none;
+padding:40px;
+}
+.heart{
+position:fixed;
+bottom:-40px;
+font-size:30px;
+animation:floatUp linear infinite;
+pointer-events:none;
+}
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0deg); opacity:1;}
+100%{transform:translateY(-120vh) rotate(360deg); opacity:0;}
+}
+.section{margin:120px 0;}
+#typeText{font-size:28px;font-family:'Lateef',cursive;min-height:60px;margin-top:20px;}
+.loveBox{
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:20px;
+margin:20px auto;
+max-width:600px;
+font-size:24px;
+font-family:'Lateef',cursive;
+backdrop-filter:blur(10px);
+}
+#timeTogether{
+font-size:22px;
+background:rgba(0,0,0,0.3);
+padding:15px;
+border-radius:12px;
+display:inline-block;
+margin-top:15px;
+}
+.secretBox{
+background:rgba(255,255,255,0.2);
+padding:20px;
+border-radius:15px;
+margin:20px auto;
+max-width:500px;
+cursor:pointer;
+font-size:22px;
+font-family:'Lateef',cursive;
+}
+</style>
+</head>
+<body>
+
+<!-- موسيقى حب حنينة من Bensound -->
+<audio id="music" autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sweet.mp3" type="audio/mpeg">
+</audio>
+
+<div id="login">
+<h1>Enter Password ❤️</h1>
+<input id="pass" placeholder="Password">
+<br><br>
+<button onclick="check()">Enter</button>
+</div>
+
+<div id="site">
+
+<div class="section">
+<h2>اول يوم اتعرفنا فيه</h2>
+<input value="29 December 2025">
+<div id="timeTogether"></div>
+</div>
+
+<div class="section">
+<button onclick="startAnim()">ابدأ الرسائل</button>
+<div id="typeText"></div>
+</div>
+
+<div class="section">
+<h2>رسائل حب ❤️</h2>
+
+<div class="loveBox">انتي اجمل حاجه حصلت في حياتي</div>
+<div class="loveBox">كل لحظه معاكي بتخليني اسعد انسان في الدنيا</div>
+<div class="loveBox">بحبك اكتر مما تتخيلي</div>
+<div class="loveBox">انتي قلبي وروحي وكل دنيتي</div>
+<div class="loveBox">وهفضل احبك للابد ❤️</div>
+<div class="loveBox">انتي نوري في حياتي</div>
+<div class="loveBox">بوجودك كل شيء احلى</div>
+<div class="loveBox">كل يوم بحس اني محظوظ بيكي</div>
+<div class="loveBox">حبك ملأ قلبي</div>
+<div class="loveBox">انتي فرحتي وسعادتي</div>
+<div class="loveBox">كل لحظة معاكي كنز</div>
+<div class="loveBox">انتي اجمل هدية من ربنا</div>
+<div class="loveBox">قلبي وروحي معاك</div>
+<div class="loveBox">سعادتي الحقيقية انتي</div>
+<div class="loveBox">وافضل شيء في حياتي ❤️</div>
+
+</div>
+
+<div class="section">
+<div class="secretBox" onclick="openSecret()">اضغط هنا لرسالة سرية</div>
+</div>
+
+</div>
+
+<script>
+
+/* password */
+function check(){
+let p=document.getElementById("pass").value;
+if(p==="MALOKA"){
+document.getElementById("login").style.display="none";
+document.getElementById("site").style.display="block";
+document.getElementById("music").play();
+}else{
+alert("Wrong Password");
+}
+}
+
+/* hearts 3D */
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*40)+"px";
+let duration=6+Math.random()*5;
+heart.style.animationDuration=duration+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},duration*1000);
+}
+setInterval(createHeart,300);
+
+/* hearts follow pointer */
+document.addEventListener('mousemove',function(e){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=(e.clientX-15)+"px";
+heart.style.top=(e.clientY-15)+"px";
+heart.style.fontSize=(10+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1500);
+});
+
+/* typing animation */
+let messages=[
+"عامله اي يا ملوكتي",
+"بحبكككك موووت",
+"خلي بالك علي نفسك يا روحي",
+"كل لحظة معاكي كنز",
+"انتي نوري وقلبي معاك",
+"كل يوم بيمر بحس اني محظوظ بيكي",
+"انتي سبب سعادتي وهديتي من ربنا",
+"معاك كل لحظة تحلو",
+"انتي كل حياتي",
+"احبك من قلبي وعقلي",
+"حبك مالي قلبي وروحي",
+"وجودك حياة",
+"انتي اجمل حاجة في الدنيا",
+"بحبك اكتر من كل حاجة",
+"سلام يا روح قلبي"
+];
+
+let i=0;
+let j=0;
+let lastMessageDisplayed=false;
+
+function startAnim(){
+let box=document.getElementById("typeText");
+if(lastMessageDisplayed){i=0;}
+let typing=setInterval(()=>{
+let text=messages[i];
+box.innerHTML=text.substring(0,j++);
+if(j>text.length){
+clearInterval(typing);
+if(i===messages.length-1){lastMessageDisplayed=true; return;}
+setTimeout(()=>{
+let deleting=setInterval(()=>{
+box.innerHTML=text.substring(0,j--);
+if(j<0){
+clearInterval(deleting);
+i++;
+j=0;
+startAnim();
+}
+},40);
+},1200);
+}
+},80);
+}
+
+/* time counter */
+let startDate=new Date("December 29, 2025 17:32:00");
+function updateTime(){
+let now=new Date();
+let diff=now-startDate;
+let seconds=Math.floor(diff/1000);
+let minutes=Math.floor(seconds/60);
+let hours=Math.floor(minutes/60);
+let days=Math.floor(hours/24);
+hours=hours%24;
+minutes=minutes%60;
+document.getElementById("timeTogether").innerHTML=
+"We have been together for:<br><br>"+
+days+" Days "+hours+" Hours "+minutes+" Minutes ❤️";
+}
+setInterval(updateTime,1000);
+
+/* secret message */
+function openSecret(){
+let p=prompt("ادخل الباسورد:");
+if(p==="MALOKA"){
+alert("هذه رسالة سرية طويلة جدًا: \n\nانتي كل حياتي، ونور قلبي وسعادتي، ووجودك ملي قلبي حب وفرح، كل يوم أفكر فيكي بكل تفاصيلك الجميلة، ضحكتك، كلامك، طيبتك، كل لحظة معاكي لا تُنسى، بحبك أكتر من أي حاجة في الدنيا ❤️");
+}else{
+alert("خطأ! الباسورد MALOKA");
+}
+}
+
+</script>
+</body>
+</html>
+                           
